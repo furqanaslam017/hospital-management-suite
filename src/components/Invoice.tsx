@@ -157,7 +157,7 @@ export default function InvoicePage({ patientId, embedded }: { patientId?: strin
     // Always render a full sheet with 10 lines even if empty
     const rows = (inv.lineItems && inv.lineItems.length ? inv.lineItems : defaultRows());
     const currency = inv.currency || 'PKR';
-    const logoAbs = new URL('/logo-cheema.png.png', window.location.origin).toString();
+    const logoAbs = new URL('/placeholder.svg', window.location.origin).toString();
     const style = `
       <style>
         @page { size: A4; margin: 12mm; }

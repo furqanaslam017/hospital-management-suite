@@ -74,7 +74,7 @@ export default function HospitalForm() {
         {/* Header */}
         <div style={{ textAlign: "center", marginBottom: 12 }}>
           <div style={{ fontWeight: 800, fontSize: 20, letterSpacing: 1, textTransform: "uppercase" }}>
-            Cheema Heart Complex & General Hospital
+            Demo Hospital & General Healthcare
           </div>
         </div>
 
