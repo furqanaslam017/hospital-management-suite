@@ -2,10 +2,10 @@ const jwt = require('jsonwebtoken');
 
 /**
  * Verify JWT middleware.
- *
- * In production: standard "Bearer <token>" header required.
- * In development: if no Authorization header is provided, you may instead
- * supply `x-user-id` and (optionally) `x-user-role` headers to bypass JWT.
+ * 
+ * SECURITY: JWT_SECRET is REQUIRED. Server will not start without it.
+ * Development bypass via x-user-id is DISABLED for security.
+ * Lab anonymous access is DISABLED by default.
  */
 const verifyJWT = (req, res, next) => {
   try {
@@ -14,61 +14,39 @@ const verifyJWT = (req, res, next) => {
     if (authHeader && authHeader.startsWith('Bearer ')) {
       const token = authHeader.split(' ')[1];
       try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
-        // Attach to request for downstream handlers
-        req.user = decoded; // preferred
-        req.userData = decoded; // backward-compatibility
+        // JWT_SECRET is required - no fallback
+        if (!process.env.JWT_SECRET) {
+          console.error('[auth] JWT_SECRET environment variable is not set');
+          return res.status(500).json({ message: 'Server configuration error' });
+        }
+        
+        // Check if JWT_SECRET is weak (e.g., "secret", "password", etc.)
+        const weakSecrets = ['secret', 'password', '123456', 'admin', 'changeme', 'default'];
+        if (weakSecrets.includes(process.env.JWT_SECRET.toLowerCase())) {
+          console.error('[auth] JWT_SECRET is too weak. Use a strong random secret.');
+          return res.status(500).json({ message: 'Server configuration error' });
+        }
+        
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        req.user = decoded;
+        req.userData = decoded;
         return next();
       } catch (e) {
-        // If token is invalid/expired, allow lab endpoints to proceed anonymously
-        const url = req.originalUrl || req.url || '';
-        const isLabEndpoint = url.startsWith('/api/lab') || url.startsWith('/api/labtech');
-        if (process.env.LAB_ALLOW_ANON === 'true' || isLabEndpoint) {
-          console.warn('[auth] Invalid/expired token for lab endpoint; allowing anonymous as labTech for', url);
-          req.user = { id: 'lab_anon', role: req.headers['x-user-role'] || 'labTech' };
-          req.userData = req.user;
-          return next();
-        }
-        return res.status(401).json({ message: 'Auth failed: invalid token' });
+        // Hide internal error details from client
+        return res.status(401).json({ message: 'Invalid or expired token' });
       }
     }
 
-    // --- Development fallback (no JWT provided) ---
-    const devUserId = req.headers['x-user-id'];
-    if (devUserId) {
-      req.user = {
-        id: devUserId,
-        role: req.headers['x-user-role'] || 'doctor',
-      };
-      return next();
-    }
-
-    // --- Lab anonymous allowance ---
-    // If LAB_ALLOW_ANON=true or the request targets lab endpoints,
-    // allow the request to proceed with a default labTech role.
-    // This helps local/dev environments or kiosks where tokens may not be present.
-    const url = req.originalUrl || req.url || '';
-    const isLabEndpoint = url.startsWith('/api/lab') || url.startsWith('/api/labtech');
-    if (process.env.LAB_ALLOW_ANON === 'true' || isLabEndpoint) {
-      console.warn('[auth] No token provided; allowing anonymous as labTech for', url);
-      req.user = {
-        id: 'lab_anon',
-        role: req.headers['x-user-role'] || 'labTech',
-      };
-      req.userData = req.user;
-      return next();
-    }
-
-    return res.status(401).json({ message: 'Auth failed: token missing' });
+    return res.status(401).json({ message: 'Authentication required' });
   } catch (err) {
-    console.error('JWT verification error:', err.message);
-    return res.status(401).json({ message: 'Auth failed' });
+    console.error('[auth] JWT verification error:', err.message);
+    return res.status(401).json({ message: 'Authentication failed' });
   }
 };
 
 /**
  * Role-based authorization middleware.
- * Usage: router.use(verifyJWT, authorizeRoles(['doctor']))
+ * Usage: router.use(verifyJWT, authorizeRoles(['admin', 'doctor']))
  */
 const authorizeRoles = (allowedRoles = []) => (req, res, next) => {
   const role = req.user?.role || req.userData?.role;

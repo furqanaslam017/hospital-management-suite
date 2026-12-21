@@ -6,6 +6,22 @@ const http = require('http');
 const { Server } = require('socket.io');
 const { ensureLocalMongoRunning } = require('./ensureLocalMongo');
 
+// SECURITY: JWT_SECRET is required
+if (!process.env.JWT_SECRET) {
+  console.error('FATAL: JWT_SECRET environment variable is required');
+  console.error('Set it in server/.env or as an environment variable');
+  console.error('Generate one with: node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'hex\'))"');
+  process.exit(1);
+}
+
+// SECURITY: Check for weak JWT secrets
+const weakSecrets = ['secret', 'password', '123456', 'admin', 'changeme', 'default', 'CHANGE_THIS_TO_A_STRONG_RANDOM_SECRET'];
+if (weakSecrets.includes(process.env.JWT_SECRET.toLowerCase())) {
+  console.error('FATAL: JWT_SECRET is too weak. Use a strong random secret.');
+  console.error('Generate one with: node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'hex\'))"');
+  process.exit(1);
+}
+
 // nodemon touch 4: restart to pick up backup.ts import style fixes
 
 const patientRoutes = require('./routes/patientRoutes');
@@ -62,26 +78,41 @@ const indoorUserRoutes = require('./Indoor routes/userRoutes');
 const indoorAuditLogsRoutes = require('./Indoor routes/auditLogs');
 
 const app = express();
-// CORS: allow localhost in dev and Electron (file:// -> null origin) in production
-const corsWhitelist = new Set([
-  'http://127.0.0.1:3000',
-  'http://localhost:3000',
-  'http://127.0.0.1:8080',
-  'http://localhost:8080',
-  'http://127.0.0.1:5173',
-  'http://localhost:5173',
-]);
+
+// SECURITY: Restrictive CORS - read from environment or allow only localhost in dev
+const corsWhitelist = new Set(
+  process.env.CORS_WHITELIST 
+    ? process.env.CORS_WHITELIST.split(',').map(s => s.trim())
+    : [
+        'http://127.0.0.1:3000',
+        'http://localhost:3000',
+        'http://127.0.0.1:5173',
+        'http://localhost:5173',
+      ]
+);
+
 app.use(cors({
   origin: function (origin, callback) {
-    // Allow requests with no origin (like mobile apps or curl or Electron file://)
+    // In production, require explicit origin from environment
+    if (process.env.NODE_ENV === 'production' && !origin) {
+      return callback(new Error('Origin required in production'), false);
+    }
     if (!origin) return callback(null, true);
     if (corsWhitelist.has(origin)) return callback(null, true);
     return callback(new Error('Not allowed by CORS'), false);
   },
   credentials: true,
 }));
-app.use(express.json({ limit: '100mb' }));
-app.use(express.urlencoded({ limit: '100mb', extended: true }));
+
+// SECURITY: Add rate limiting and error handler
+const { apiLimiter, loginLimiter } = require('./middleware/rateLimit');
+const errorHandler = require('./middleware/errorHandler');
+
+app.use(apiLimiter);
+
+// SECURITY: Reduce body size limit to prevent DoS
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ limit: '10mb', extended: true }));
 let isDbReady = false;
 let initialDbAttemptSettled = false;
 const initialDbWaiters = [];
@@ -411,6 +442,9 @@ try {
 // Health checks
 app.get('/health', (_, res) => res.status(isDbReady ? 200 : 503).json({ ok: isDbReady }));
 app.get('/api/health', (_, res) => res.status(isDbReady ? 200 : 503).json({ ok: isDbReady }));
+
+// SECURITY: Global error handler (must be last)
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 

@@ -8,7 +8,8 @@
     "dev": "nodemon index.js",
     "start": "node index.js",
     "build:lab": "tsc -p tsconfig.lab.json",
-    "import:medicines": "node scripts/importMedicines.js"
+    "import:medicines": "node scripts/importMedicines.js",
+    "setup:admin": "node scripts/setupAdmin.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
@@ -18,6 +19,7 @@
     "dayjs": "^1.11.13",
     "dotenv": "^16.5.2",
     "express": "^4.19.0",
+    "express-rate-limit": "^8.7.6",
     "jsonwebtoken": "^9.0.2",
     "mongodb": "^6.3.0",
     "mongoose": "^8.2.1",
