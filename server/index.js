@@ -478,84 +478,9 @@ mongoose.connection.on('connected', async () => {
       const HospitalUser = require('./models/User');
       const PharmacyUser = require('./Pharmacy  models/User');
 
-      // Hospital admin
-      const hospitalAdminUsername = 'admin';
-      const hospitalAdmin = await HospitalUser.findOne({ username: hospitalAdminUsername });
-      if (!hospitalAdmin) {
-        await HospitalUser.create({
-          name: 'Admin',
-          username: hospitalAdminUsername,
-          password: '123',
-          role: 'admin',
-        });
-        console.log('[seed] Created default Hospital admin (username: admin / pass: 123)');
-      } else {
-        console.log('[seed] Hospital admin exists');
-      }
+      // SECURITY: No default users created. Use npm run setup:admin to create first admin.
+      console.log('[seed] Use "npm run setup:admin" to create the first admin user');
 
-      // Pharmacy admin
-      const pharmacyAdminUsername = 'admin';
-      const pharmacyAdmin = await PharmacyUser.findOne({ username: pharmacyAdminUsername });
-      if (!pharmacyAdmin) {
-        await PharmacyUser.create({
-          username: pharmacyAdminUsername,
-          password: '123',
-          role: 'admin',
-        });
-        console.log('[seed] Created default Pharmacy admin (username: admin / pass: 123)');
-      } else {
-        console.log('[seed] Pharmacy admin exists');
-      }
-      // Receptionist user
-      const receptionistUsername = 'reception';
-      const receptionist = await HospitalUser.findOne({ username: receptionistUsername });
-      if (!receptionist) {
-        await HospitalUser.create({
-          name: 'Reception',
-          username: receptionistUsername,
-          password: 'reception123',
-          role: 'receptionist',
-        });
-        console.log('[seed] Created default Receptionist (username: reception / pass: reception123)');
-      } else {
-        console.log('[seed] Receptionist user exists');
-      }
-
-      // Default Finance user (if financeusers collection is empty)
-      try {
-        const bcrypt = require('bcryptjs');
-        const FinanceUser = require('./models/FinanceUser');
-        const financeCount = await FinanceUser.countDocuments();
-        if (financeCount === 0) {
-          const passwordHash = await bcrypt.hash('finance123', 10);
-          await FinanceUser.create({ username: 'finance', passwordHash, role: 'finance', active: true });
-          console.log('[seed] Created default Finance user (username: finance / pass: finance123)');
-        }
-      } catch (finSeedErr) {
-        console.warn('[seed] Failed ensuring default Finance user:', finSeedErr?.message || finSeedErr);
-      }
-
-      // Default Lab user (if lab_users collection is empty)
-      try {
-        const db = mongoose.connection.db;
-        if (db) {
-          const labUsersCol = db.collection('lab_users');
-          const labCount = await labUsersCol.countDocuments();
-          if (labCount === 0) {
-            const bcrypt = require('bcryptjs');
-            const passwordHash = await bcrypt.hash('admin123', 10);
-            await labUsersCol.insertOne({
-              username: 'admin',
-              passwordHash,
-              role: 'labTech',
-              createdAt: new Date(),
-            });
-            console.log('[seed] Created default Lab user (username: admin / pass: admin123)');
-          }
-        }
-      } catch (labSeedErr) {
-        console.warn('[seed] Failed ensuring default Lab user:', labSeedErr?.message || labSeedErr);
-      }
     } catch (seedErr) {
       console.warn('[seed] Failed to ensure default users:', seedErr?.message || seedErr);
     }
