@@ -1,0 +1,55 @@
+version: '3.9'
+
+services:
+  mongo:
+    image: mongo:6
+    container_name: attendance-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  attendance-server:
+    build:
+      context: ./server
+      dockerfile: ../docker/server.Dockerfile
+    container_name: attendance-server
+    depends_on:
+      - mongo
+    environment:
+      - DB_URL=mongodb://mongo:27017/hospital_attendance
+      - SOCKET_PORT=4000
+      - HTTP_PORT=4000
+    ports:
+      - "4000:4000"
+
+  attendance-bridge:
+    build:
+      context: ./bridge
+      dockerfile: ../docker/bridge.Dockerfile
+    container_name: attendance-bridge
+    depends_on:
+      - attendance-server
+    environment:
+      - BRIDGE_SERVER_URL=http://attendance-server:4000
+      - DEVICE_IP=192.168.1.201
+      - DEVICE_PORT=4370
+      - DEVICE_PWD=0
+      - BRIDGE_MOCK=true
+      - BRIDGE_POLL_INTERVAL=10000
+
+  attendance-client:
+    build:
+      context: ./client
+      dockerfile: ../docker/client.Dockerfile
+    container_name: attendance-client
+    depends_on:
+      - attendance-server
+    environment:
+      - VITE_SOCKET_URL=http://attendance-server:4000
+    ports:
+      - "5173:5173"
+
+volumes:
+  mongo_data:

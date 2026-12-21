@@ -1,0 +1,11 @@
+{
+  "excelPath": "../../public/medicines.xlsx",
+  "mongoUri": "mongodb://localhost:27017",
+  "dbName": "hospital",
+  "collections": {
+    "indoor": "indoor_medicine",
+    "outdoor": "medicine"
+  },
+  "batchSize": 1000,
+  "logDir": "../backups"
+}

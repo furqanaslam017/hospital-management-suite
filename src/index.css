@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 47.4% 11.2%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+
+    /* Primary: Clinical Ocean Blue (#0369A1) */
+    --primary: 201 96% 32%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary: Crisp Neutral Slate */
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 42%;
+
+    /* Hover / subtle surface tint (never neon) */
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 72.2% 50.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 90%;
+    --input: 214.3 20% 78%;
+    --ring: 201 96% 32%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222.2 47.4% 11.2%;
+    --sidebar-primary: 201 96% 32%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 201 96% 32%;
+    --sidebar-border: 214.3 31.8% 90%;
+    --sidebar-ring: 201 96% 32%;
+
+    /* Hospital theme tokens */
+    --hospital-primary: 201 96% 32%;
+    --hospital-secondary: 215 25% 27%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 221 39% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 221 39% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 199 89% 60%;
+    --primary-foreground: 201 80% 16%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72.2% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 215 25% 27%;
+    --ring: 199 89% 60%;
+
+    --sidebar-background: 221 39% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 199 89% 60%;
+    --sidebar-primary-foreground: 201 80% 16%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 199 89% 60%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 199 89% 60%;
+
+    --hospital-primary: 199 89% 60%;
+    --hospital-secondary: 215 20% 65%;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hospital-gradient-text,
+  .hospital-brand-text {
+    color: hsl(var(--primary));
+  }
+
+  .hospital-badge {
+    background-color: #E0F2FE;
+    border: 1px solid #BAE6FD;
+    color: #0369A1;
+  }
+
+  .dark .hospital-badge {
+    background-color: #0C4A6E;
+    border: 1px solid #0369A1;
+    color: #BAE6FD;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Subtle accessible focus ring */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Print styles for prescription */
+@media print {
+  .prescription-print {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .prescription-box {
+    min-height: 350px !important;
+    border: 2px solid #000000 !important;
+  }
+
+  .cut-section {
+    border-top: 2px dashed #000000 !important;
+    margin-top: 20px !important;
+    padding-top: 15px !important;
+  }
+
+  html, body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body, body * { color: #000000 !important; }
+  body *:not(.no-bold-print) { font-weight: 600 !important; }
+
+  @page {
+    size: A4;
+    margin: 1cm;
+  }
+}
