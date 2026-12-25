@@ -71,7 +71,7 @@ export async function getHospitalStaff(): Promise<HospitalStaff[]> {
         name: "Dr. Sarah Ahmed",
         position: "Senior Doctor",
         department: "Emergency",
-        phone: "0300-1234567",
+        phone: "+1-555-000-0001",
         email: "sarah.ahmed@hospital.com",
         salary: 150000,
         joinDate: "2023-01-15",

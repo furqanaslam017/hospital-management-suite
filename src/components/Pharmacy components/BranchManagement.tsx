@@ -83,10 +83,10 @@ const BranchManagement: React.FC<BranchManagementProps> = ({ isUrdu }) => {
         },
         {
           id: 3,
-          name: 'Lahore Branch',
+          name: 'Central Branch',
           manager: 'Mr. Usman Ali',
           phone: '+1-555-0100-0003',
-          email: 'lahore@demopharmacy.local',
+          email: 'central@demopharmacy.local',
           address: 'Central Avenue, Central District, Demo City',
           city: 'Demo City Central',
           revenue: 650000.00,

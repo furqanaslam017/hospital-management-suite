@@ -119,7 +119,7 @@ export class DatabaseSeeder {
     const customers: Customer[] = [];
     const firstNames = ['Ahmed', 'Ali', 'Hassan', 'Muhammad', 'Fatima', 'Aisha', 'Zainab', 'Khadija', 'Omar', 'Usman'];
     const lastNames = ['Khan', 'Ali', 'Hassan', 'Ahmad', 'Sheikh', 'Malik', 'Butt', 'Chaudhry', 'Qureshi', 'Shah'];
-    const cities = ['Lahore', 'Karachi', 'Islamabad', 'Faisalabad', 'Rawalpindi', 'Multan', 'Peshawar', 'Quetta'];
+    const cities = ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'Philadelphia', 'San Antonio', 'San Diego'];
 
     for (let i = 1; i <= count; i++) {
       const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
@@ -129,7 +129,7 @@ export class DatabaseSeeder {
       customers.push({
         id: i,
         name: `${firstName} ${lastName}`,
-        phone: `+92-${300 + Math.floor(Math.random() * 50)}-${Math.floor(Math.random() * 9000000) + 1000000}`,
+        phone: `+1-${200 + Math.floor(Math.random() * 50)}-${Math.floor(Math.random() * 9000000) + 1000000}`,
         email: `${firstName.toLowerCase()}.${lastName.toLowerCase()}@email.com`,
         address: `House ${Math.floor(Math.random() * 999) + 1}, Street ${Math.floor(Math.random() * 50) + 1}, ${city}`,
         cnic: `${Math.floor(Math.random() * 90000) + 10000}-${Math.floor(Math.random() * 9000000) + 1000000}-${Math.floor(Math.random() * 9) + 1}`,
@@ -152,7 +152,7 @@ export class DatabaseSeeder {
       'CCL Pharmaceuticals', 'Martin Dow', 'Novartis Pakistan', 'Roche Pakistan'
     ];
     const contactNames = ['Muhammad Ali', 'Ahmed Khan', 'Fatima Sheikh', 'Ali Hassan', 'Sarah Ahmad'];
-    const cities = ['Lahore', 'Karachi', 'Islamabad', 'Faisalabad'];
+    const cities = ['New York', 'Los Angeles', 'Chicago', 'Houston'];
     const paymentTerms = ['Net 30', 'Net 15', '2/10 Net 30', 'COD', 'Net 45'];
 
     for (let i = 1; i <= count; i++) {
@@ -162,7 +162,7 @@ export class DatabaseSeeder {
         id: i,
         name: companyName,
         contactPerson: contactNames[Math.floor(Math.random() * contactNames.length)],
-        phone: `+92-${42 + Math.floor(Math.random() * 10)}-${Math.floor(Math.random() * 9000000) + 1000000}`,
+        phone: `+1-${300 + Math.floor(Math.random() * 10)}-${Math.floor(Math.random() * 9000000) + 1000000}`,
         email: `contact@${companyName.toLowerCase().replace(/\s+/g, '')}.com`,
         address: `${Math.floor(Math.random() * 99) + 1} Industrial Area`,
         city: cities[Math.floor(Math.random() * cities.length)],

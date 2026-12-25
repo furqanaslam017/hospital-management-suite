@@ -292,7 +292,7 @@ const PatientSearch: React.FC<PatientSearchProps> = ({ onSelectPatient, onAdmitP
                 name="phone"
                 value={filters.phone}
                 onChange={handleFilterChange}
-                placeholder="03001234567"
+                placeholder="+1-555-000-0001"
               />
             </div>
             

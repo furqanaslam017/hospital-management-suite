@@ -82,7 +82,7 @@ const ProcedureEstimate = () => {
     if (printWindow) {
       const hospitalLogo = localStorage.getItem('hospitalLogo') || '';
       const hospitalName = localStorage.getItem('hospitalName') || 'SALIMA ALI FAMILY HOSPITAL';
-      const hospitalPhone = localStorage.getItem('hospitalPhone') || '+92-XXX-XXXXXXX';
+      const hospitalPhone = localStorage.getItem('hospitalPhone') || '+1-XXX-XXX-XXXX';
       const hospitalAddress = localStorage.getItem('hospitalAddress') || 'Hospital Address, City, Country';
       
       printWindow.document.write(`

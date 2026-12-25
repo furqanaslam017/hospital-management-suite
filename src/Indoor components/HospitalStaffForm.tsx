@@ -130,7 +130,7 @@ const HospitalStaffForm: React.FC<HospitalStaffFormProps> = ({ isUrdu, onClose, 
                 <Input 
                   value={phone} 
                   onChange={(e) => setPhone(e.target.value)} 
-                  placeholder={t("0300-1234567", "0300-1234567")}
+                  placeholder={t("+1-555-000-0001", "+1-555-000-0001")}
                 />
               </div>
 

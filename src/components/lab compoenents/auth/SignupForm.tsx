@@ -80,7 +80,7 @@ const SignupForm = ({ onSignup, onShowLogin }: SignupFormProps) => {
             <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
             <Input
               id="phone"
-              placeholder="+92 300 1234567"
+              placeholder="+1 555 000 0001"
               className="pl-10"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}

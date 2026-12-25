@@ -54,7 +54,7 @@ const Settings = () => {
 
   const loadSettings = () => {
     setHospitalName(localStorage.getItem('hospitalName') || settings.hospitalName || 'Hospital Name');
-    setHospitalPhone(localStorage.getItem('hospitalPhone') || '+92-XXX-XXXXXXX');
+    setHospitalPhone(localStorage.getItem('hospitalPhone') || '+1-XXX-XXX-XXXX');
     setHospitalAddress(localStorage.getItem('hospitalAddress') || 'Hospital Address, City, Country');
     setHospitalLogo(localStorage.getItem('hospitalLogo') || '');
     setHospitalCode(localStorage.getItem('hospitalCode') || 'SAFH');

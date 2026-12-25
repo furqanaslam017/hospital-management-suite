@@ -10,7 +10,7 @@ export const customerService = {
       {
         mrNumber: 'MR1001',
         name: 'Ali Khan',
-        phone: '03001234567',
+        phone: '+1-555-000-0001',
         totalCredit: 5000,
         creditRemaining: 2500,
         createdAt: new Date()
