@@ -214,7 +214,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## License
 
-This project is licensed under AGPL-3.0 - see [LICENSE](LICENSE) file for details.
+This project is licensed under MIT License - see [LICENSE](LICENSE) file for details.
+
+This is a permissive open-source license that allows:
+- Commercial use
+- Modification
+- Distribution
+- Private use
+- Sublicensing (with different license)
 
 ## Support
 
