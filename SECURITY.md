@@ -52,14 +52,33 @@ We will respond within 48 hours and work with you to address the issue.
 
 ## Known Security Issues
 
-### Dependency Vulnerabilities
-As of the latest audit, there are known vulnerabilities in dependencies:
-- MongoDB driver (critical) - requires breaking update
-- Electron (high) - multiple known issues
-- xlsx (high) - no fix available
-- Various transitive dependencies
+### Dependency Vulnerabilities (as of latest audit)
 
-Run `npm audit` in both root and server directories for current status.
+**Server Dependencies** (4 vulnerabilities remaining):
+- **CRITICAL**: MongoDB driver (v6.3.0) - requires breaking update to v7.10.1
+  - SRV validation can redirect database traffic
+  - Timeout can expose other users' database replies
+  - OIDC environment confusion
+  - **Status**: Not fixed (breaking change to mongoose)
+  
+- **MODERATE**: UUID (v9.0.1) - requires breaking update to v14.0.3
+  - Missing buffer bounds check
+  - **Status**: Not fixed (breaking change)
+
+- **HIGH**: xlsx (v0.18.5) - NO FIX AVAILABLE
+  - Prototype Pollution
+  - Regular Expression Denial of Service
+  - **Status**: Cannot fix - consider replacing with alternative
+
+**Root Dependencies** (need audit):
+- Not audited due to disk space constraints
+- Run `npm audit` in root directory for current status
+
+**Mitigation**:
+- Use npm audit fix for safe updates
+- Review breaking changes before force updates
+- Consider replacing xlsx with alternative library
+- Monitor for security advisories
 
 ### Missing Security Features
 - No password reset mechanism

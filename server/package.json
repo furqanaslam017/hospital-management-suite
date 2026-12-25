@@ -9,7 +9,8 @@
     "start": "node index.js",
     "build:lab": "tsc -p tsconfig.lab.json",
     "import:medicines": "node scripts/importMedicines.js",
-    "setup:admin": "node scripts/setupAdmin.js"
+    "setup:admin": "node scripts/setupAdmin.js",
+    "test:security": "node ../tests/security-check.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
